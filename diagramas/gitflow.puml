@@ -1,0 +1,13 @@
+@startuml
+title Flujo Gitflow propuesto
+[*] --> master
+master --> develop : crear develop
+develop --> feature_analisis : crear feature/analisis
+feature_analisis --> develop : commit + merge
+develop --> feature_patrones : crear feature/patrones
+feature_patrones --> develop : commit + merge
+develop --> feature_diagramas : crear feature/diagramas
+feature_diagramas --> develop : commit + merge
+develop --> master : revisión y merge final
+master --> [*]
+@enduml

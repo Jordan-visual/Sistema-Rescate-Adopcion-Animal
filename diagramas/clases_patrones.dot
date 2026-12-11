@@ -1,0 +1,27 @@
+digraph Patrones {
+ graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.5",ranksep="0.75",splines=polyline,fontname="DejaVu Sans",label="DIAGRAMA DE CLASES UML — COMPONENTES DE LOS PATRONES DE DISEÑO",labelloc=t,fontsize=18];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=10]; edge [fontname="DejaVu Sans",fontsize=8,color="#536B7B",arrowsize=.7];
+ Gestor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF0CC"><B>GestorCasos «Singleton»</B></TD></TR><TR><TD ALIGN="LEFT">- instancia: GestorCasos<BR/>- repositorio: CasoRepository</TD></TR><TR><TD ALIGN="LEFT">- GestorCasos()<BR/>+ getInstance()<BR/>+ registrarCaso()<BR/>+ asignarResponsable()</TD></TR></TABLE>>];
+ Repo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#64748B"><TR><TD BGCOLOR="#E8EEF7"><B>«interface» CasoRepository</B></TD></TR><TR><TD ALIGN="LEFT">+ guardar(caso)<BR/>+ buscarPorId(id)<BR/>+ listar()</TD></TR></TABLE>>];
+ Caso [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#16806B"><TR><TD BGCOLOR="#DDF1EB"><B>CasoRescate</B></TD></TR><TR><TD ALIGN="LEFT">+ cambiarEstado()<BR/>+ agregarNovedad()</TD></TR></TABLE>>];
+ Factory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF0CC"><B>AnimalFactory «Factory Method»</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(datos): Animal</TD></TR></TABLE>>];
+ PerroF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F0F4F8"><B>PerroFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): Perro</TD></TR></TABLE>>];
+ GatoF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F0F4F8"><B>GatoFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): Gato</TD></TR></TABLE>>];
+ FaunaF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F0F4F8"><B>FaunaFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): FaunaSilvestre</TD></TR></TABLE>>];
+ Animal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#16806B"><TR><TD BGCOLOR="#DDF1EB"><B><I>Animal (abstract)</I></B></TD></TR><TR><TD ALIGN="LEFT">+ actualizarEstado(): void</TD></TR></TABLE>>];
+ Notificador [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF0CC"><B>NotificadorRescate «Observer»</B></TD></TR><TR><TD ALIGN="LEFT">- suscriptores: List</TD></TR><TR><TD ALIGN="LEFT">+ suscribir()<BR/>+ cancelarSuscripcion()<BR/>+ notificar(caso)</TD></TR></TABLE>>];
+ Suscriptor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#64748B"><TR><TD BGCOLOR="#E8EEF7"><B>«interface» SuscriptorRescate</B></TD></TR><TR><TD ALIGN="LEFT">+ actualizar(caso): void</TD></TR></TABLE>>];
+ Voluntario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F0F4F8"><B>Voluntario</B></TD></TR><TR><TD ALIGN="LEFT">+ actualizar(caso)</TD></TR></TABLE>>];
+ Veterinario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#F0F4F8"><B>Veterinario</B></TD></TR><TR><TD ALIGN="LEFT">+ actualizar(caso)</TD></TR></TABLE>>];
+ {rank=same; Gestor; Factory; Notificador;}
+ {rank=same; Repo; Caso; Animal; Suscriptor;}
+ Gestor -> Repo [style=dashed,arrowhead=vee,label="depende de"];
+ Gestor -> Caso [arrowhead=none,label="gestiona"];
+ Gestor -> Factory [style=dashed,arrowhead=vee,label="solicita creación"];
+ Gestor -> Notificador [style=dashed,arrowhead=vee,label="publica evento"];
+ PerroF -> Factory [arrowhead=empty]; GatoF -> Factory [arrowhead=empty]; FaunaF -> Factory [arrowhead=empty];
+ Factory -> Animal [style=dashed,arrowhead=vee,label="crea"];
+ Notificador -> Suscriptor [style=dashed,arrowhead=vee,label="notifica"];
+ Voluntario -> Suscriptor [style=dashed,arrowhead=empty,label="implementa"];
+ Veterinario -> Suscriptor [style=dashed,arrowhead=empty,label="implementa"];
+}

@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+actor Ciudadano
+actor Voluntario
+actor Veterinario
+actor Administrador
+actor Adoptante
+rectangle "Sistema de Control de Rescate y Adopción Animal" {
+  usecase "Reportar animal en riesgo" as UC1
+  usecase "Registrar caso de rescate" as UC2
+  usecase "Registrar datos del animal" as UC3
+  usecase "Clasificar especie" as UC4
+  usecase "Consultar casos" as UC5
+  usecase "Registrar novedades" as UC6
+  usecase "Registrar tratamiento" as UC7
+  usecase "Asignar responsables" as UC8
+  usecase "Actualizar estado" as UC9
+  usecase "Gestionar adopción" as UC10
+  usecase "Evaluar solicitud" as UC11
+  usecase "Registrar adopción" as UC12
+  usecase "Enviar notificaciones" as UC13
+  usecase "Presentar solicitud de adopción" as UC14
+}
+Ciudadano --> UC1
+Administrador --> UC2
+UC2 .> UC3 : <<include>>
+UC2 .> UC4 : <<include>>
+UC2 .> UC13 : <<include>>
+Voluntario --> UC5
+Voluntario --> UC6
+Voluntario --> UC9
+Veterinario --> UC5
+Veterinario --> UC7
+Veterinario --> UC6
+Administrador --> UC5
+Administrador --> UC8
+Administrador --> UC9
+Administrador --> UC10
+UC10 .> UC11 : <<include>>
+UC12 .> UC10 : <<extend>>
+Adoptante --> UC14
+@enduml

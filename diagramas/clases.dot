@@ -1,0 +1,55 @@
+
+digraph Classes {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.62", splines=ortho, fontname="Arial", label="DIAGRAMA DE CLASES UML — MODELO LÓGICO", labelloc=t, fontsize=18];
+ node [shape=plain, fontname="Arial", fontsize=9];
+ edge [fontname="Arial", fontsize=8, color="#536B7B", arrowsize=0.75];
+ Animal [label=<
+ <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#2E7D69">
+ <TR><TD BGCOLOR="#DDEFE9"><B><I>&lt;&lt;abstract&gt;&gt; Animal</I></B></TD></TR>
+ <TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nombre: String<BR ALIGN="LEFT"/>- especie: String<BR ALIGN="LEFT"/>- estadoSalud: String</TD></TR>
+ <TR><TD ALIGN="LEFT">+ actualizarEstado(): void</TD></TR></TABLE>>];
+ Perro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF5FA"><B>Perro</B></TD></TR><TR><TD ALIGN="LEFT">- raza: String</TD></TR></TABLE>>];
+ Gato [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF5FA"><B>Gato</B></TD></TR><TR><TD ALIGN="LEFT">- color: String</TD></TR></TABLE>>];
+ Fauna [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF5FA"><B>FaunaSilvestre</B></TD></TR><TR><TD ALIGN="LEFT">- especieCientifica: String</TD></TR></TABLE>>];
+ Caso [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#2E7D69"><TR><TD BGCOLOR="#DDEFE9"><B>CasoRescate</B></TD></TR><TR><TD ALIGN="LEFT">- idCaso: UUID<BR ALIGN="LEFT"/>- fechaIngreso: DateTime<BR ALIGN="LEFT"/>- ubicacion: String<BR ALIGN="LEFT"/>- estado: EstadoCaso</TD></TR><TR><TD ALIGN="LEFT">+ cambiarEstado()<BR ALIGN="LEFT"/>+ agregarNovedad()</TD></TR></TABLE>>];
+ Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E8EDF5"><B><I>&lt;&lt;abstract&gt;&gt; Usuario</I></B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR ALIGN="LEFT"/>- nombre: String<BR ALIGN="LEFT"/>- correo: String</TD></TR><TR><TD ALIGN="LEFT">+ iniciarSesion()</TD></TR></TABLE>>];
+ Ciudadano [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#F3F6FA"><B>Ciudadano</B></TD></TR><TR><TD ALIGN="LEFT">+ reportarRescate()</TD></TR></TABLE>>];
+ Voluntario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#F3F6FA"><B>Voluntario</B></TD></TR><TR><TD ALIGN="LEFT">+ atenderCaso()<BR ALIGN="LEFT"/>+ recibirNotificacion()</TD></TR></TABLE>>];
+ Veterinario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#F3F6FA"><B>Veterinario</B></TD></TR><TR><TD ALIGN="LEFT">+ registrarTratamiento()</TD></TR></TABLE>>];
+ Admin [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#F3F6FA"><B>Administrador</B></TD></TR><TR><TD ALIGN="LEFT">+ asignarResponsables()<BR ALIGN="LEFT"/>+ gestionarAdopcion()</TD></TR></TABLE>>];
+ Tratamiento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8EDF5"><B>TratamientoVeterinario</B></TD></TR><TR><TD ALIGN="LEFT">- fecha: Date<BR ALIGN="LEFT"/>- descripcion: String<BR ALIGN="LEFT"/>- indicaciones: String</TD></TR></TABLE>>];
+ Solicitud [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8EDF5"><B>SolicitudAdopcion</B></TD></TR><TR><TD ALIGN="LEFT">- idSolicitud: UUID<BR ALIGN="LEFT"/>- fecha: Date<BR ALIGN="LEFT"/>- estado: EstadoSolicitud</TD></TR><TR><TD ALIGN="LEFT">+ evaluar(): void</TD></TR></TABLE>>];
+ Adoptante [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#F3F6FA"><B>Adoptante</B></TD></TR><TR><TD ALIGN="LEFT">+ enviarSolicitud()</TD></TR></TABLE>>];
+ Gestor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF1D6"><B>&lt;&lt;Singleton&gt;&gt; GestorCasos</B></TD></TR><TR><TD ALIGN="LEFT">- instancia: GestorCasos<BR ALIGN="LEFT"/>- repositorio: CasoRepository</TD></TR><TR><TD ALIGN="LEFT">- GestorCasos()<BR ALIGN="LEFT"/>+ getInstance()<BR ALIGN="LEFT"/>+ registrarCaso()<BR ALIGN="LEFT"/>+ asignarResponsable()</TD></TR></TABLE>>];
+ Factory [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF1D6"><B>&lt;&lt;Creator&gt;&gt; AnimalFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): Animal</TD></TR></TABLE>>];
+ PerroF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFF8EA"><B>PerroFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): Perro</TD></TR></TABLE>>];
+ GatoF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFF8EA"><B>GatoFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): Gato</TD></TR></TABLE>>];
+ FaunaF [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#FFF8EA"><B>FaunaFactory</B></TD></TR><TR><TD ALIGN="LEFT">+ crearAnimal(): FaunaSilvestre</TD></TR></TABLE>>];
+ Observer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF1D6"><B>&lt;&lt;interface&gt;&gt; SuscriptorRescate</B></TD></TR><TR><TD ALIGN="LEFT">+ actualizar(caso): void</TD></TR></TABLE>>];
+ Notificador [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#B7791F"><TR><TD BGCOLOR="#FFF1D6"><B>&lt;&lt;Subject&gt;&gt; NotificadorRescate</B></TD></TR><TR><TD ALIGN="LEFT">- suscriptores: List&lt;SuscriptorRescate&gt;</TD></TR><TR><TD ALIGN="LEFT">+ suscribir()<BR ALIGN="LEFT"/>+ cancelarSuscripcion()<BR ALIGN="LEFT"/>+ notificar()</TD></TR></TABLE>>];
+ Repo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E8EDF5"><B>&lt;&lt;interface&gt;&gt; CasoRepository</B></TD></TR><TR><TD ALIGN="LEFT">+ guardar(caso)<BR ALIGN="LEFT"/>+ buscarPorId(id)<BR ALIGN="LEFT"/>+ listar()</TD></TR></TABLE>>];
+
+ Perro -> Animal [arrowhead=empty];
+ Gato -> Animal [arrowhead=empty];
+ Fauna -> Animal [arrowhead=empty];
+ Ciudadano -> Usuario [arrowhead=empty];
+ Voluntario -> Usuario [arrowhead=empty];
+ Veterinario -> Usuario [arrowhead=empty];
+ Admin -> Usuario [arrowhead=empty];
+ Adoptante -> Usuario [arrowhead=empty];
+ Caso -> Animal [dir=both, arrowtail=diamond, arrowhead=none, label="1 contiene 1"];
+ Caso -> Voluntario [dir=both, arrowtail=none, arrowhead=none, label="0..1 asignado"];
+ Caso -> Veterinario [dir=both, arrowtail=none, arrowhead=none, label="0..1 asignado"];
+ Caso -> Tratamiento [dir=both, arrowtail=none, arrowhead=none, label="1 registra 0..*"];
+ Solicitud -> Adoptante [dir=both, arrowtail=none, arrowhead=none, label="0..* / 1"];
+ Solicitud -> Animal [dir=both, arrowtail=none, arrowhead=none, label="0..* / 1"];
+ PerroF -> Factory [arrowhead=empty];
+ GatoF -> Factory [arrowhead=empty];
+ FaunaF -> Factory [arrowhead=empty];
+ Factory -> Animal [style=dashed, arrowhead=open, label="crea"];
+ Gestor -> Repo [style=dashed, arrowhead=open, label="usa"];
+ Gestor -> Factory [style=dashed, arrowhead=open, label="solicita creación"];
+ Notificador -> Observer [style=dashed, arrowhead=open, label="notifica"];
+ Voluntario -> Observer [style=dashed, arrowhead=empty, label="implementa"];
+ Veterinario -> Observer [style=dashed, arrowhead=empty, label="implementa"];
+}

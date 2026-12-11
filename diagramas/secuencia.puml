@@ -1,0 +1,24 @@
+@startuml
+actor Administrador
+boundary Vista
+control ControladorRescate
+control GestorCasos <<Singleton>>
+control AnimalFactory <<Factory Method>>
+database CasoRepository
+control NotificadorRescate <<Observer>>
+actor Voluntario
+Administrador -> Vista: ingresarDatosRescate()
+Vista -> ControladorRescate: enviarSolicitud(datos)
+ControladorRescate -> AnimalFactory: crearAnimal(especie, datos)
+AnimalFactory --> ControladorRescate: animal
+ControladorRescate -> GestorCasos: getInstance()
+GestorCasos --> ControladorRescate: instancia
+ControladorRescate -> GestorCasos: registrarCaso(animal)
+GestorCasos -> CasoRepository: guardar(caso)
+CasoRepository --> GestorCasos: confirmación
+GestorCasos -> NotificadorRescate: notificar(caso)
+NotificadorRescate -> Voluntario: actualizar(caso)
+GestorCasos --> ControladorRescate: caso registrado
+ControladorRescate --> Vista: mostrarConfirmación()
+Vista --> Administrador: resultado
+@enduml
