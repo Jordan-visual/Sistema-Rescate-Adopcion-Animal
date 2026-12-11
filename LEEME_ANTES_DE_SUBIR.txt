@@ -1,0 +1,10 @@
+INSTRUCCIONES PARA INCORPORAR ESTA ENTREGA AL REPOSITORIO LOCAL
+
+1. Descarga y extrae este ZIP en una carpeta temporal.
+2. Copia el contenido de la carpeta `Actividad1_Rescate_Adopcion_Entrega_Corregida` dentro de tu carpeta local existente `Sistema-Rescate-Adopcion`.
+3. Cuando Windows pregunte si deseas combinar carpetas, acepta; reemplaza README y documentos antiguos si corresponde. NO borres ni reemplaces la carpeta oculta `.git`.
+4. Abre PowerShell en la carpeta del repositorio y sigue exactamente los comandos de `docs/COMANDOS_GITFLOW.md`.
+5. No entregues todavía el PDF como versión final hasta que hayas creado la rama feature, incorporado los archivos, realizado los commits y guardado las nuevas capturas de terminal.
+6. Verifica que el PDF y Word se encuentren visibles en la rama `master` del repositorio público.
+
+Repositorio: https://github.com/Jordan-visual/Sistema-Rescate-Adopcion-Animal

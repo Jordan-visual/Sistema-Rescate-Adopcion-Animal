@@ -1,0 +1,34 @@
+
+digraph Architecture {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", splines=ortho, fontname="Arial", label="ARQUITECTURA LÓGICA — MVC + SERVICIOS + PERSISTENCIA", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#456174", penwidth=1.2, margin="0.16,0.10"];
+ edge [fontname="Arial", fontsize=9, color="#52697D", arrowsize=0.75];
+ subgraph cluster_presentation {
+  label="CAPA DE PRESENTACIÓN"; color="#2E7D69"; style="rounded";
+  View [label="Vista (View)\nFormularios y paneles", fillcolor="#EAF4F1"];
+ }
+ subgraph cluster_control {
+  label="CAPA DE CONTROL"; color="#2E7D69"; style="rounded";
+  Controller [label="Controladores MVC\nValidan solicitudes y coordinan", fillcolor="#EAF4F1"];
+ }
+ subgraph cluster_domain {
+  label="CAPA DE DOMINIO / NEGOCIO"; color="#B7791F"; style="rounded";
+  Manager [label="GestorCasos\n<<Singleton>>", fillcolor="#FFF1D6"];
+  Factory [label="AnimalFactory\n<<Factory Method>>", fillcolor="#FFF1D6"];
+  Notifier [label="NotificadorRescate\n<<Observer>>", fillcolor="#FFF1D6"];
+  Entities [label="Entidades\nAnimal · CasoRescate · Usuario\nTratamiento · SolicitudAdopcion", fillcolor="#F3F6FA"];
+ }
+ subgraph cluster_data {
+  label="CAPA DE DATOS"; color="#456174"; style="rounded";
+  Repo [label="CasoRepository\nInterfaz de persistencia", fillcolor="#E8EDF5"];
+  DB [shape=cylinder, label="Base de datos\n(rescates, animales,\nusuarios y adopciones)", fillcolor="#E8EDF5"];
+ }
+ View -> Controller [label="solicitud / respuesta"];
+ Controller -> Manager [label="operación del caso"];
+ Manager -> Factory [label="crear animal"];
+ Factory -> Entities [label="instancia específica"];
+ Manager -> Repo [label="guardar / consultar"];
+ Repo -> DB [label="persistencia"];
+ Manager -> Notifier [label="evento de dominio"];
+ Notifier -> Entities [label="avisos a roles suscritos", style=dashed];
+}

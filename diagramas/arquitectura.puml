@@ -1,0 +1,22 @@
+@startuml
+top to bottom direction
+package "Presentación" { [Vista MVC] }
+package "Control" { [Controladores MVC] }
+package "Dominio" {
+  [GestorCasos <<Singleton>>]
+  [AnimalFactory <<Factory Method>>]
+  [NotificadorRescate <<Observer>>]
+  [Entidades del dominio]
+}
+package "Datos" {
+  interface CasoRepository
+  database "Base de datos"
+}
+[Vista MVC] --> [Controladores MVC]
+[Controladores MVC] --> [GestorCasos <<Singleton>>]
+[GestorCasos <<Singleton>>] --> [AnimalFactory <<Factory Method>>
+[GestorCasos <<Singleton>>] --> [NotificadorRescate <<Observer>>]
+[GestorCasos <<Singleton>>] --> CasoRepository
+CasoRepository --> "Base de datos"
+[AnimalFactory <<Factory Method>>] --> [Entidades del dominio]
+@enduml
