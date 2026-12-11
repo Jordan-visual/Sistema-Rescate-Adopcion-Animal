@@ -1,0 +1,78 @@
+@startuml
+abstract class Animal {
+ -id: UUID
+ -nombre: String
+ -especie: String
+ -estadoSalud: String
+ +actualizarEstado(): void
+}
+class Perro
+class Gato
+class FaunaSilvestre
+Animal <|-- Perro
+Animal <|-- Gato
+Animal <|-- FaunaSilvestre
+abstract class Usuario {
+ -id: UUID
+ -nombre: String
+ -correo: String
+ +iniciarSesion(): void
+}
+class Ciudadano
+class Voluntario
+class Veterinario
+class Administrador
+class Adoptante
+Usuario <|-- Ciudadano
+Usuario <|-- Voluntario
+Usuario <|-- Veterinario
+Usuario <|-- Administrador
+Usuario <|-- Adoptante
+class CasoRescate {
+ -idCaso: UUID
+ -fechaIngreso: DateTime
+ -ubicacion: String
+ -estado: EstadoCaso
+ +cambiarEstado(): void
+ +agregarNovedad(): void
+}
+class TratamientoVeterinario
+class SolicitudAdopcion
+CasoRescate "1" *-- "1" Animal
+CasoRescate "0..1" -- "1" Voluntario
+CasoRescate "0..1" -- "1" Veterinario
+CasoRescate "1" -- "0..*" TratamientoVeterinario
+SolicitudAdopcion "0..*" -- "1" Adoptante
+SolicitudAdopcion "0..*" -- "1" Animal
+class GestorCasos <<Singleton>> {
+ -instancia: GestorCasos
+ -GestorCasos()
+ +getInstance(): GestorCasos
+ +registrarCaso(): void
+ +asignarResponsable(): void
+}
+interface CasoRepository
+class AnimalFactory <<Creator>> {
+ +crearAnimal(): Animal
+}
+class PerroFactory
+class GatoFactory
+class FaunaFactory
+AnimalFactory <|-- PerroFactory
+AnimalFactory <|-- GatoFactory
+AnimalFactory <|-- FaunaFactory
+AnimalFactory ..> Animal : crea
+interface SuscriptorRescate {
+ +actualizar(caso): void
+}
+class NotificadorRescate {
+ -suscriptores: List
+ +suscribir(): void
+ +cancelarSuscripcion(): void
+ +notificar(): void
+}
+NotificadorRescate ..> SuscriptorRescate : notifica
+Voluntario ..|> SuscriptorRescate
+Veterinario ..|> SuscriptorRescate
+GestorCasos ..> CasoRepository : usa
+@enduml

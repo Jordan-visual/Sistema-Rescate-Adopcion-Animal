@@ -1,0 +1,27 @@
+
+digraph Gitflow {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", splines=ortho, fontname="Arial", label="FLUJO DE TRABAJO GITFLOW PROPUESTO", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#456174", penwidth=1.2];
+ edge [fontname="Arial", fontsize=9, color="#52697D", arrowsize=0.75];
+ master0 [label="master\nversión estable", fillcolor="#EAF4F1"];
+ develop0 [label="develop\nintegración", fillcolor="#E8EDF5"];
+ f1 [label="feature/analisis", fillcolor="#FFF1D6"];
+ f2 [label="feature/patrones", fillcolor="#FFF1D6"];
+ f3 [label="feature/diagramas", fillcolor="#FFF1D6"];
+ merge1 [label="merge a develop", shape=ellipse, fillcolor="#F3F6FA"];
+ merge2 [label="merge a develop", shape=ellipse, fillcolor="#F3F6FA"];
+ merge3 [label="merge a develop", shape=ellipse, fillcolor="#F3F6FA"];
+ release [label="revisión final", shape=ellipse, fillcolor="#F3F6FA"];
+ master0 -> develop0 [label="crear rama"];
+ develop0 -> f1 [label="crear feature"];
+ f1 -> merge1 [label="commit + push"];
+ merge1 -> develop0 [label="integrar"];
+ develop0 -> f2 [label="crear feature"];
+ f2 -> merge2 [label="commit + push"];
+ merge2 -> develop0 [label="integrar"];
+ develop0 -> f3 [label="crear feature"];
+ f3 -> merge3 [label="commit + push"];
+ merge3 -> develop0 [label="integrar"];
+ develop0 -> release [label="validar"];
+ release -> master0 [label="merge final + tag"];
+}

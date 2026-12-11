@@ -1,0 +1,29 @@
+digraph Dominio {
+ graph [rankdir=TB,bgcolor="white",pad="0.22",nodesep="0.35",ranksep="0.55",splines=polyline,fontname="DejaVu Sans",label="DIAGRAMA DE CLASES UML — ENTIDADES Y RELACIONES DEL DOMINIO",labelloc=t,fontsize=18];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=10]; edge [fontname="DejaVu Sans",fontsize=8,color="#536B7B",arrowsize=.7];
+ Animal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#16806B"><TR><TD BGCOLOR="#DDF1EB"><B><I>Animal (abstract)</I></B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR/>- nombre: String<BR/>- estadoSalud: String</TD></TR><TR><TD ALIGN="LEFT">+ actualizarEstado(): void</TD></TR></TABLE>>];
+ Perro [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Perro</B></TD></TR><TR><TD ALIGN="LEFT">- raza: String</TD></TR></TABLE>>];
+ Gato [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Gato</B></TD></TR><TR><TD ALIGN="LEFT">- color: String</TD></TR></TABLE>>];
+ Fauna [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>FaunaSilvestre</B></TD></TR><TR><TD ALIGN="LEFT">- especieCientifica: String</TD></TR></TABLE>>];
+ Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#456174"><TR><TD BGCOLOR="#E8EEF7"><B><I>Usuario (abstract)</I></B></TD></TR><TR><TD ALIGN="LEFT">- id: UUID<BR/>- nombre: String<BR/>- correo: String</TD></TR><TR><TD ALIGN="LEFT">+ iniciarSesion(): void</TD></TR></TABLE>>];
+ Ciudadano [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Ciudadano</B></TD></TR><TR><TD ALIGN="LEFT">+ reportarRescate()</TD></TR></TABLE>>];
+ Voluntario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Voluntario</B></TD></TR><TR><TD ALIGN="LEFT">+ atenderCaso()<BR/>+ registrarNovedad()</TD></TR></TABLE>>];
+ Veterinario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Veterinario</B></TD></TR><TR><TD ALIGN="LEFT">+ registrarTratamiento()</TD></TR></TABLE>>];
+ Administrador [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Administrador</B></TD></TR><TR><TD ALIGN="LEFT">+ asignarResponsables()<BR/>+ gestionarAdopcion()</TD></TR></TABLE>>];
+ Adoptante [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>Adoptante</B></TD></TR><TR><TD ALIGN="LEFT">+ solicitarAdopcion()</TD></TR></TABLE>>];
+ Caso [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#16806B"><TR><TD BGCOLOR="#DDF1EB"><B>CasoRescate</B></TD></TR><TR><TD ALIGN="LEFT">- idCaso: UUID<BR/>- fechaIngreso: DateTime<BR/>- ubicacion: String<BR/>- estado: EstadoCaso</TD></TR><TR><TD ALIGN="LEFT">+ cambiarEstado()<BR/>+ agregarNovedad()</TD></TR></TABLE>>];
+ Tratamiento [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>TratamientoVeterinario</B></TD></TR><TR><TD ALIGN="LEFT">- fecha: Date<BR/>- descripcion: String<BR/>- indicaciones: String</TD></TR></TABLE>>];
+ Solicitud [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#F0F4F8"><B>SolicitudAdopcion</B></TD></TR><TR><TD ALIGN="LEFT">- idSolicitud: UUID<BR/>- fecha: Date<BR/>- estado: EstadoSolicitud</TD></TR><TR><TD ALIGN="LEFT">+ evaluar(): void</TD></TR></TABLE>>];
+ subgraph cluster_animales {label="JERARQUÍA DE ESPECIES";color="#B8DCD2";style="rounded";Animal;Perro;Gato;Fauna;}
+ subgraph cluster_usuarios {label="JERARQUÍA DE USUARIOS Y ROLES";color="#CBD5E1";style="rounded";Usuario;Ciudadano;Voluntario;Veterinario;Administrador;Adoptante;}
+ {rank=same; Animal; Usuario;}
+ {rank=same; Caso; Solicitud;}
+ Perro -> Animal [arrowhead=empty]; Gato -> Animal [arrowhead=empty]; Fauna -> Animal [arrowhead=empty];
+ Ciudadano -> Usuario [arrowhead=empty]; Voluntario -> Usuario [arrowhead=empty]; Veterinario -> Usuario [arrowhead=empty]; Administrador -> Usuario [arrowhead=empty]; Adoptante -> Usuario [arrowhead=empty];
+ Caso -> Animal [dir=both,arrowtail=diamond,arrowhead=none,label="1 contiene 1"];
+ Caso -> Voluntario [arrowhead=none,label="0..1 asignado"];
+ Caso -> Veterinario [arrowhead=none,label="0..1 asignado"];
+ Caso -> Tratamiento [arrowhead=none,label="1 registra 0..*"];
+ Solicitud -> Adoptante [arrowhead=none,label="solicitante"];
+ Solicitud -> Animal [arrowhead=none,label="animal solicitado"];
+}

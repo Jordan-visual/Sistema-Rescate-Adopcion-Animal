@@ -1,0 +1,48 @@
+
+digraph UseCases {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.38", ranksep="0.85", splines=ortho, fontname="Arial", label="DIAGRAMA DE CASOS DE USO — SISTEMA DE RESCATE Y ADOPCIÓN ANIMAL", labelloc=t, fontsize=18];
+ node [fontname="Arial", fontsize=10, color="#38536B", penwidth=1.4];
+ edge [fontname="Arial", fontsize=9, color="#52697D", arrowsize=0.75];
+ Ciudadano [shape=plaintext, label="CIUDADANO / REPORTANTE\n  o\n /|\\\n / \\\n"];
+ Voluntario [shape=plaintext, label="VOLUNTARIO\n  o\n /|\\\n / \\\n"];
+ Veterinario [shape=plaintext, label="VETERINARIO\n  o\n /|\\\n / \\\n"];
+ Admin [shape=plaintext, label="ADMINISTRADOR\n  o\n /|\\\n / \\\n"];
+ Adoptante [shape=plaintext, label="ADOPTANTE\n  o\n /|\\\n / \\\n"];
+ subgraph cluster_system {
+   label="Sistema de Control de Rescate y Adopción Animal";
+   color="#2E7D69"; penwidth=1.8; style="rounded";
+   node [shape=ellipse, style="filled", fillcolor="#EAF4F1", color="#2E7D69", margin="0.18,0.10"];
+   U1 [label="Reportar animal en riesgo"];
+   U2 [label="Registrar caso de rescate"];
+   U3 [label="Registrar datos del animal"];
+   U4 [label="Clasificar especie"];
+   U5 [label="Consultar casos"];
+   U6 [label="Registrar novedades"];
+   U7 [label="Registrar tratamiento"];
+   U8 [label="Asignar responsables"];
+   U9 [label="Actualizar estado del caso"];
+   U10 [label="Gestionar adopción"];
+   U11 [label="Evaluar solicitud"];
+   U12 [label="Registrar adopción"];
+   U13 [label="Enviar notificaciones"];
+   U14 [label="Presentar solicitud de adopción"];
+ }
+ Ciudadano -> U1;
+ Admin -> U2;
+  U2 -> U3 [style=dashed, label="<<include>>"];
+ U2 -> U4 [style=dashed, label="<<include>>"];
+ U2 -> U13 [style=dashed, label="<<include>>"];
+ Voluntario -> U5;
+ Voluntario -> U6;
+ Voluntario -> U9;
+ Veterinario -> U5;
+ Veterinario -> U7;
+ Veterinario -> U6;
+ Admin -> U5;
+ Admin -> U8;
+ Admin -> U9;
+ Admin -> U10;
+ U10 -> U11 [style=dashed, label="<<include>>"];
+ U12 -> U10 [style=dashed, label="<<extend>>"];
+ Adoptante -> U14;
+}
