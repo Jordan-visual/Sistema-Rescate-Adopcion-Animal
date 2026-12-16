@@ -169,3 +169,31 @@ Abrir index.html en un navegador para visualizar y probar los componentes.
 ### Repositorio
 https://github.com/Jordan-visual/Sistema-Rescate-Adopcion-Animal
 
+
+
+## Actividad 6: Diseño adaptable y layout responsivo
+
+Se integró la biblioteca visual TRAZA en tres pantallas del sistema:
+
+- `index.html`: Dashboard con indicadores, casos recientes y accesos directos.
+- `reportar.html`: formulario demostrativo para registrar información de un rescate.
+- `rescates.html`: listado de casos con filtros visuales y tabla adaptable.
+- `ui-kit.html`: conserva la biblioteca de componentes desarrollada en la Actividad 5.
+- `style.css`: hoja de estilos compartida por las pantallas.
+
+### Técnicas aplicadas
+
+- Metaetiqueta `viewport` en las páginas HTML.
+- Flexbox para navegación, encabezados, formularios y distribución de elementos.
+- CSS Grid para indicadores, paneles, tarjetas y campos de formulario.
+- Media Queries para adaptar el contenido a escritorio, tablet y móvil.
+- Tabla de rescates que cambia a tarjetas apiladas en pantallas pequeñas.
+- Estados `:hover` y `:focus-visible` para mejorar la interacción y accesibilidad.
+
+### Alcance
+
+Las pantallas son una demostración académica de interfaz desarrollada con HTML5 y CSS3 puro. Los datos presentados son ilustrativos; no existe conexión con una base de datos ni servicios de backend.
+
+### Comprobación
+
+Abrir `index.html` en un navegador y navegar entre Dashboard, Reportar rescate y Casos de rescate. Para revisar los puntos de adaptación, utilizar las herramientas de desarrollador del navegador (F12) y probar anchos de escritorio, tablet y móvil.

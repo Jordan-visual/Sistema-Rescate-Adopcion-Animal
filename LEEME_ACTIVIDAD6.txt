@@ -1,0 +1,30 @@
+ACTIVIDAD 6 — INSTRUCCIONES PARA CONTINUAR
+Sistema de Control de Rescate y Adopción Animal — TRAZA
+
+1. Copia el contenido de esta carpeta dentro de:
+   D:\Descarga\Sistema-Rescate-Adopcion-A6
+   Acepta reemplazar index.html, style.css y README.md.
+   No elimines ni reemplaces la carpeta oculta .git.
+
+2. Abre PowerShell en la carpeta del repositorio y ejecuta:
+   git status
+   git switch -c feature/responsive-layout
+   git add index.html reportar.html rescates.html ui-kit.html style.css README.md docs/GUIA_EVIDENCIAS_ACTIVIDAD6.md LEEME_ACTIVIDAD6.txt
+   git commit -m "feat: implementar layout responsivo del sistema"
+   git push -u origin feature/responsive-layout
+
+3. Si Git informa que la rama feature/responsive-layout ya existe localmente,
+   utiliza `git switch feature/responsive-layout` en lugar de `git switch -c`.
+
+4. Abre index.html, reportar.html y rescates.html en Edge o Chrome.
+   Presiona F12, activa la barra de dispositivos y prueba escritorio, tablet y móvil.
+
+5. Toma capturas reales de las tres páginas en escritorio y móvil, de la consola
+   mostrando el commit y el push exitoso, y de GitHub mostrando la rama publicada.
+
+6. Inserta las capturas reales en el informe PDF de entrega. La guía completa está en:
+   docs/GUIA_EVIDENCIAS_ACTIVIDAD6.md
+
+IMPORTANTE
+Las pantallas son una demostración académica de frontend. Los datos son ilustrativos
+y no se guardan en una base de datos. No se han fabricado capturas de Git ni de GitHub.

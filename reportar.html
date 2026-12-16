@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario demostrativo para reportar un rescate animal en TRAZA.">
+    <title>TRAZA | Reportar rescate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-page">
+    <header class="app-header">
+        <a class="brand" href="index.html" aria-label="TRAZA, inicio">
+            <span class="brand-mark">T</span>
+            <span>TRAZA<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="app-nav" aria-label="Navegación principal">
+            <a href="index.html">Dashboard</a>
+            <a class="active" href="reportar.html" aria-current="page">Reportar rescate</a>
+            <a href="rescates.html">Casos de rescate</a>
+            <a href="ui-kit.html">Biblioteca UI</a>
+        </nav>
+        <span class="app-user"><span class="user-avatar">A</span><span>Administración</span></span>
+    </header>
+
+    <main class="app-container narrow-container">
+        <div class="breadcrumb"><a href="index.html">Dashboard</a><span>/</span><span>Reportar rescate</span></div>
+        <section class="page-intro">
+            <div>
+                <span class="eyebrow">GESTIÓN DE CASOS / 02</span>
+                <h1>Registrar un rescate</h1>
+                <p>Completa la información básica para documentar la situación del animal.</p>
+            </div>
+            <span class="step-indicator"><strong>01</strong> / NUEVO REGISTRO</span>
+        </section>
+
+        <section class="surface-card form-surface">
+            <div class="form-title">
+                <span class="form-title-icon">🐾</span>
+                <div><h2>Información del animal</h2><p>Los campos marcados con * son obligatorios.</p></div>
+            </div>
+            <form class="rescue-form" action="#" method="get">
+                <div class="form-section-label"><span>01</span> Datos generales</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="animal-name">Nombre del animal <span>*</span></label>
+                        <input id="animal-name" name="animal" class="form-control" type="text" placeholder="Ej. Max o Sin nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animal-type">Tipo de animal <span>*</span></label>
+                        <select id="animal-type" name="tipo" class="form-control" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option>Canino</option><option>Felino</option><option>Ave</option><option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sex">Sexo</label>
+                        <select id="sex" name="sexo" class="form-control">
+                            <option value="">No identificado</option><option>Macho</option><option>Hembra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Edad aproximada</label>
+                        <select id="age" name="edad" class="form-control">
+                            <option value="">Seleccionar edad</option><option>Cachorro / cría</option><option>Joven</option><option>Adulto</option><option>Senior</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-label"><span>02</span> Ubicación y atención</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="location">Lugar del rescate <span>*</span></label>
+                        <input id="location" name="lugar" class="form-control" type="text" placeholder="Ej. Portoviejo, Manabí" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Fecha del rescate <span>*</span></label>
+                        <input id="date" name="fecha" class="form-control" type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="urgency">Nivel de urgencia <span>*</span></label>
+                        <select id="urgency" name="urgencia" class="form-control" required>
+                            <option value="">Seleccionar urgencia</option><option>Alta</option><option>Media</option><option>Baja</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Estado inicial</label>
+                        <select id="status" name="estado" class="form-control">
+                            <option>Por evaluar</option><option>En recuperación</option><option>Atención realizada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section-label"><span>03</span> Descripción del caso</div>
+                <div class="form-group">
+                    <label for="description">Situación encontrada <span>*</span></label>
+                    <textarea id="description" name="descripcion" class="form-control textarea-large" rows="5" placeholder="Describe brevemente las condiciones del animal y la ayuda que necesita..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="observations">Observaciones adicionales</label>
+                    <textarea id="observations" name="observaciones" class="form-control" rows="3" placeholder="Datos de contacto, referencias del lugar u otra información relevante."></textarea>
+                </div>
+
+                <div class="form-notice"><span>i</span><p>Esta pantalla es una demostración académica de interfaz. Los datos no se almacenan en una base de datos ni se envían a un servidor.</p></div>
+                <div class="form-actions">
+                    <a class="btn btn-outline" href="index.html">Cancelar</a>
+                    <button class="btn btn-primary" type="submit">Validar campos del formulario →</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <span>TRAZA © 2026 · Sistema de Control de Rescate y Adopción Animal</span>
+        <span>Formulario demostrativo · HTML5 y CSS3</span>
+    </footer>
+</body>
+</html>

@@ -1,310 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TRAZA - Biblioteca de componentes para la gestión de rescates animales.">
-    <title>TRAZA | Biblioteca de componentes UI</title>
+    <meta name="description" content="TRAZA: panel de control del sistema de rescate y adopción animal.">
+    <title>TRAZA | Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-    <header class="topbar">
-        <a href="#" class="brand" aria-label="TRAZA, inicio">
+<body class="app-page">
+    <header class="app-header">
+        <a class="brand" href="index.html" aria-label="TRAZA, inicio">
             <span class="brand-mark">T</span>
             <span>TRAZA<span class="brand-dot">.</span></span>
         </a>
-
-        <nav class="main-nav" aria-label="Navegación principal">
-            <a href="#identidad">Identidad</a>
-            <a href="#botones">Botones</a>
-            <a href="#formularios">Formularios</a>
-            <a href="#tarjetas">Tarjetas</a>
-            <a href="#alertas">Alertas</a>
+        <nav class="app-nav" aria-label="Navegación principal">
+            <a class="active" href="index.html" aria-current="page">Dashboard</a>
+            <a href="reportar.html">Reportar rescate</a>
+            <a href="rescates.html">Casos de rescate</a>
+            <a href="ui-kit.html">Biblioteca UI</a>
         </nav>
-
-        <span class="version-tag">UI KIT / 01</span>
+        <span class="app-user"><span class="user-avatar">A</span><span>Administración</span></span>
     </header>
 
-    <main class="container">
-
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">SISTEMA DE DISEÑO · RESCATE ANIMAL</span>
-                <h1>Una interfaz clara para responder <span>a tiempo.</span></h1>
-                <p>
-                    TRAZA reúne los elementos visuales necesarios para
-                    registrar, organizar y dar seguimiento a los casos
-                    de rescate animal.
-                </p>
-                <a href="#componentes" class="btn btn-primary">
-                    Explorar componentes →
-                </a>
+    <main class="app-container">
+        <section class="page-intro">
+            <div>
+                <span class="eyebrow">PANEL DE CONTROL / 01</span>
+                <h1>Resumen de rescates</h1>
+                <p>Consulta el estado de los casos y prioriza la atención de los animales.</p>
             </div>
-
-            <div class="hero-note">
-                <span class="note-number">01</span>
-                <p>Diseño consistente.<br>Información accesible.<br>Acción oportuna.</p>
-                <span class="note-caption">BIBLIOTECA VISUAL / 2026</span>
-            </div>
+            <a class="btn btn-primary" href="reportar.html">＋ Registrar rescate</a>
         </section>
 
-        <section id="identidad" class="section">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">01 / FUNDAMENTOS</span>
-                    <h2>Identidad visual</h2>
-                </div>
-                <p>Variables y colores que definen la apariencia del sistema.</p>
-            </div>
-
-            <div class="color-grid">
-                <article class="color-card">
-                    <div class="color-sample sample-primary"></div>
-                    <div class="color-info">
-                        <strong>Primario</strong>
-                        <span>#172B2A</span>
-                    </div>
-                </article>
-
-                <article class="color-card">
-                    <div class="color-sample sample-secondary"></div>
-                    <div class="color-info">
-                        <strong>Secundario</strong>
-                        <span>#39766D</span>
-                    </div>
-                </article>
-
-                <article class="color-card">
-                    <div class="color-sample sample-success"></div>
-                    <div class="color-info">
-                        <strong>Éxito</strong>
-                        <span>#D8E66B</span>
-                    </div>
-                </article>
-
-                <article class="color-card">
-                    <div class="color-sample sample-danger"></div>
-                    <div class="color-info">
-                        <strong>Error</strong>
-                        <span>#B7473F</span>
-                    </div>
-                </article>
-
-                <article class="color-card">
-                    <div class="color-sample sample-warning"></div>
-                    <div class="color-info">
-                        <strong>Advertencia</strong>
-                        <span>#E6A34A</span>
-                    </div>
-                </article>
-            </div>
-
-            <div class="type-preview">
-                <span class="eyebrow">TIPOGRAFÍA BASE</span>
-                <h3>Interfaz sencilla, información importante.</h3>
-                <p>La jerarquía tipográfica facilita la lectura y organización de los datos.</p>
-            </div>
+        <section class="metric-grid" aria-label="Indicadores generales">
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon icon-dark">🐾</span><span class="metric-label">REGISTROS TOTALES</span></div>
+                <strong class="metric-value">128</strong>
+                <span class="metric-foot">Casos registrados en el sistema</span>
+            </article>
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon icon-red">!</span><span class="metric-label">ATENCIÓN PRIORITARIA</span></div>
+                <strong class="metric-value">12</strong>
+                <span class="metric-foot">Requieren seguimiento inmediato</span>
+            </article>
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon icon-green">♥</span><span class="metric-label">EN RECUPERACIÓN</span></div>
+                <strong class="metric-value">34</strong>
+                <span class="metric-foot">Animales bajo cuidado</span>
+            </article>
+            <article class="metric-card">
+                <div class="metric-top"><span class="metric-icon icon-yellow">✓</span><span class="metric-label">ADOPCIONES</span></div>
+                <strong class="metric-value">82</strong>
+                <span class="metric-foot">Procesos completados</span>
+            </article>
         </section>
 
-        <section id="componentes" class="section">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">02 / ELEMENTOS REUTILIZABLES</span>
-                    <h2>Biblioteca de componentes</h2>
-                </div>
-                <p>Elementos diseñados para mantener uniformidad en cada pantalla.</p>
-            </div>
-
-            <div id="botones" class="component-panel">
-                <div class="panel-heading">
+        <section class="dashboard-grid">
+            <article class="surface-card">
+                <div class="card-heading">
                     <div>
-                        <span class="component-number">COMPONENTE 01</span>
-                        <h3>Botones</h3>
+                        <span class="eyebrow">SEGUIMIENTO</span>
+                        <h2>Casos recientes</h2>
                     </div>
-                    <span class="component-code">.btn</span>
+                    <a class="text-link" href="rescates.html">Ver todos →</a>
                 </div>
-
-                <p class="component-description">
-                    Acciones principales, secundarias y operaciones que requieren precaución.
-                </p>
-
-                <div class="button-showcase">
-                    <button type="button" class="btn btn-primary">Registrar rescate</button>
-                    <button type="button" class="btn btn-secondary">Consultar casos</button>
-                    <button type="button" class="btn btn-danger">Eliminar registro</button>
+                <div class="recent-list">
+                    <div class="recent-item">
+                        <span class="pet-avatar pet-dog">🐕</span>
+                        <div class="recent-main"><strong>Max</strong><span>Canino · Portoviejo</span></div>
+                        <span class="badge badge-high">Urgente</span>
+                        <span class="recent-date">Hoy, 09:20</span>
+                    </div>
+                    <div class="recent-item">
+                        <span class="pet-avatar pet-cat">🐈</span>
+                        <div class="recent-main"><strong>Luna</strong><span>Felino · Manta</span></div>
+                        <span class="badge badge-medium">En revisión</span>
+                        <span class="recent-date">Hoy, 08:45</span>
+                    </div>
+                    <div class="recent-item">
+                        <span class="pet-avatar pet-bird">🐦</span>
+                        <div class="recent-main"><strong>Copito</strong><span>Otro · Montecristi</span></div>
+                        <span class="badge badge-low">Seguimiento</span>
+                        <span class="recent-date">Ayer, 16:10</span>
+                    </div>
                 </div>
-                <p class="helper-text">Prueba los botones colocando el cursor encima o seleccionándolos con el teclado.</p>
-            </div>
+                <p class="demo-note">Datos de ejemplo para demostrar la interfaz.</p>
+            </article>
 
-            <div id="formularios" class="component-panel">
-                <div class="panel-heading">
+            <article class="surface-card priority-card">
+                <div class="card-heading">
                     <div>
-                        <span class="component-number">COMPONENTE 02</span>
-                        <h3>Campos de formulario</h3>
-                    </div>
-                    <span class="component-code">.form-control</span>
-                </div>
-
-                <p class="component-description">
-                    Campos organizados para recopilar información de los animales y sus rescates.
-                </p>
-
-                <form class="demo-form">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label for="animal-name">Nombre del animal</label>
-                            <input
-                                type="text"
-                                id="animal-name"
-                                class="form-control"
-                                placeholder="Ej. Max"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="animal-type">Tipo de animal</label>
-                            <select id="animal-type" class="form-control">
-                                <option value="">Seleccionar categoría</option>
-                                <option>Canino</option>
-                                <option>Felino</option>
-                                <option>Otro</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="urgency">Nivel de urgencia</label>
-                            <select id="urgency" class="form-control">
-                                <option value="">Seleccionar urgencia</option>
-                                <option>Alta</option>
-                                <option>Media</option>
-                                <option>Baja</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="location">Lugar del rescate</label>
-                            <input
-                                type="text"
-                                id="location"
-                                class="form-control"
-                                placeholder="Ej. Portoviejo, Manabí"
-                            >
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="description">Descripción del caso</label>
-                        <textarea
-                            id="description"
-                            class="form-control"
-                            rows="3"
-                            placeholder="Describe brevemente la situación del animal..."
-                        ></textarea>
-                    </div>
-
-                    <button type="button" class="btn btn-primary">
-                        Guardar demostración
-                    </button>
-                </form>
-            </div>
-
-            <div id="tarjetas" class="component-panel">
-                <div class="panel-heading">
-                    <div>
-                        <span class="component-number">COMPONENTE 03</span>
-                        <h3>Tarjetas de información</h3>
-                    </div>
-                    <span class="component-code">.animal-card</span>
-                </div>
-
-                <p class="component-description">
-                    Tarjetas para presentar los datos principales de cada animal rescatado.
-                </p>
-
-                <div class="animal-grid">
-                    <article class="animal-card">
-                        <div class="animal-visual dog-visual">
-                            <span aria-hidden="true">🐕</span>
-                            <span class="badge badge-high">Urgencia alta</span>
-                        </div>
-                        <div class="animal-content">
-                            <div class="animal-id">REGISTRO TR-026</div>
-                            <h4>Max</h4>
-                            <p>Canino · Macho · Adulto</p>
-                            <div class="animal-footer">
-                                <span class="badge badge-progress">En recuperación</span>
-                                <span class="animal-date">08 DIC 2026</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="animal-card">
-                        <div class="animal-visual cat-visual">
-                            <span aria-hidden="true">🐈</span>
-                            <span class="badge badge-medium">Urgencia media</span>
-                        </div>
-                        <div class="animal-content">
-                            <div class="animal-id">REGISTRO TR-027</div>
-                            <h4>Luna</h4>
-                            <p>Felino · Hembra · Joven</p>
-                            <div class="animal-footer">
-                                <span class="badge badge-complete">Atención realizada</span>
-                                <span class="animal-date">09 DIC 2026</span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <div id="alertas" class="component-panel">
-                <div class="panel-heading">
-                    <div>
-                        <span class="component-number">COMPONENTE 04</span>
-                        <h3>Alertas y etiquetas</h3>
-                    </div>
-                    <span class="component-code">.badge</span>
-                </div>
-
-                <p class="component-description">
-                    Indicadores visuales para reconocer rápidamente la prioridad y el estado de cada caso.
-                </p>
-
-                <div class="badge-showcase">
-                    <div class="badge-example">
-                        <span class="badge badge-high">Alta</span>
-                        <span>Atención inmediata</span>
-                    </div>
-                    <div class="badge-example">
-                        <span class="badge badge-medium">Media</span>
-                        <span>Atención programada</span>
-                    </div>
-                    <div class="badge-example">
-                        <span class="badge badge-low">Baja</span>
-                        <span>Seguimiento regular</span>
-                    </div>
-                    <div class="badge-example">
-                        <span class="badge badge-complete">Completado</span>
-                        <span>Proceso finalizado</span>
+                        <span class="eyebrow">PRIORIZACIÓN</span>
+                        <h2>Nivel de urgencia</h2>
                     </div>
                 </div>
-            </div>
+                <div class="priority-row"><span class="badge badge-high">Alta</span><strong>12 casos</strong><span class="priority-track"><span class="track-high"></span></span></div>
+                <div class="priority-row"><span class="badge badge-medium">Media</span><strong>28 casos</strong><span class="priority-track"><span class="track-medium"></span></span></div>
+                <div class="priority-row"><span class="badge badge-low">Baja</span><strong>88 casos</strong><span class="priority-track"><span class="track-low"></span></span></div>
+                <div class="priority-callout">
+                    <span class="callout-symbol">i</span>
+                    <p>Los casos de urgencia alta deben revisarse primero para coordinar una atención oportuna.</p>
+                </div>
+            </article>
         </section>
 
-        <section class="closing">
-            <span class="eyebrow">TRAZA / SISTEMA DE DISEÑO</span>
-            <h2>Cada componente cumple una función.</h2>
-            <p>Una biblioteca visual organizada facilita el desarrollo y mantenimiento de interfaces.</p>
+        <section class="quick-actions">
+            <div class="section-heading compact-heading">
+                <div><span class="eyebrow">ACCESOS DIRECTOS</span><h2>¿Qué necesitas hacer?</h2></div>
+            </div>
+            <div class="action-grid">
+                <a class="action-card" href="reportar.html"><span class="action-icon">＋</span><span><strong>Reportar un rescate</strong><small>Registrar los datos de un nuevo caso.</small></span><span class="action-arrow">→</span></a>
+                <a class="action-card" href="rescates.html"><span class="action-icon">⌕</span><span><strong>Consultar rescates</strong><small>Revisar registros y estados de atención.</small></span><span class="action-arrow">→</span></a>
+                <a class="action-card" href="ui-kit.html"><span class="action-icon">▦</span><span><strong>Ver biblioteca UI</strong><small>Consultar los componentes TRAZA.</small></span><span class="action-arrow">→</span></a>
+            </div>
         </section>
-
     </main>
 
-    <footer class="footer">
-        <span>TRAZA © 2026</span>
-        <span>Biblioteca de componentes UI · CSS3</span>
-        <span>Desarrollo de Sistemas Informáticos</span>
+    <footer class="app-footer">
+        <span>TRAZA © 2026 · Sistema de Control de Rescate y Adopción Animal</span>
+        <span>Interfaz demostrativa · HTML5 y CSS3</span>
     </footer>
-
 </body>
 </html>
